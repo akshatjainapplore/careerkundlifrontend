@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerKundli — Elite Career Intelligence</title>
+    <meta name="description" content="AI-powered career intelligence engine. Understand and accelerate your career trajectory.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== APP SHELL ==================== -->
+    <div class="app-shell">
+
+        <!-- Top Header Bar -->
+        <header class="top-bar" id="topBar">
+            <div class="top-bar-left">
+                <div class="brand-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5cfd80" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </div>
+                <span class="brand-name">CAREERKUNDLI</span>
+            </div>
+            <div class="top-bar-right">
+                <span class="elite-badge">ELITE ACCESS</span>
+                <div class="status-dot"></div>
+            </div>
+        </header>
+
+        <!-- ==================== SCREENS ==================== -->
+        <main class="screen-container">
+
+            <!-- AUTH SCREEN -->
+            <section class="screen active" id="screen-auth">
+                <div class="auth-wrapper">
+                    <div class="auth-glow"></div>
+                    <div class="auth-card">
+                        <h1 class="auth-title">Sign In to Your<br>Career Path</h1>
+                        <p class="auth-subtitle">Enter your credentials to access personalized career intelligence.</p>
+
+                        <button class="btn-linkedin" onclick="navigateTo('onboarding')">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            CONTINUE WITH LINKEDIN
+                        </button>
+
+                        <div class="auth-divider"><span>OR EMAIL</span></div>
+
+                        <div class="auth-field">
+                            <label>EMAIL ADDRESS</label>
+                            <input type="email" placeholder="executive@domain.com" id="authEmail">
+                        </div>
+                        <div class="auth-field">
+                            <div class="field-header">
+                                <label>SECURITY KEY</label>
+                                <a class="forgot-link">FORGOT?</a>
+                            </div>
+                            <input type="password" placeholder="• • • • • • • •" id="authPassword">
+                        </div>
+
+                        <label class="auth-checkbox">
+                            <input type="checkbox" checked>
+                            <span>Keep me authenticated on this terminal</span>
+                        </label>
+
+                        <button class="btn-primary-green" onclick="navigateTo('onboarding')">INITIALIZE SESSION</button>
+
+                        <p class="auth-footer">New candidate? <a class="link-green" onclick="navigateTo('onboarding')">CREATE ACCOUNT</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ONBOARDING SCREEN -->
+            <section class="screen" id="screen-onboarding">
+                <div class="onboarding-wrapper">
+                    <div class="onboarding-header">
+                        <span class="step-indicator">STEP 01 / 03</span>
+                        <div class="step-bar">
+                            <div class="step-bar-fill" id="stepBarFill" style="width:33%"></div>
+                        </div>
+                    </div>
+
+                    <div class="kicker-label">ONBOARDING SEQUENCE</div>
+                    <h1 class="onboarding-title">The Professional<br>Foundation</h1>
+                    <p class="onboarding-desc">Map your current professional landscape for high-status benchmarking. Precision data drives executive-level insights.</p>
+
+                    <!-- Step 1 -->
+                    <div class="onboarding-step active" id="onb-step-1">
+                        <div class="onb-card">
+                            <div class="onb-field">
+                                <label>CURRENT ROLE</label>
+                                <input type="text" placeholder="e.g. Senior Software Engineer" value="Senior Software Engineer">
+                            </div>
+                            <div class="onb-field">
+                                <label>CURRENT COMPANY</label>
+                                <input type="text" placeholder="e.g. Infosys" value="Infosys">
+                            </div>
+                            <div class="onb-field">
+                                <label>YEARS OF EXPERIENCE</label>
+                                <select>
+                                    <option>Select range</option>
+                                    <option selected>4-7 years</option>
+                                    <option>7-10 years</option>
+                                    <option>10-15 years</option>
+                                    <option>15+ years</option>
+                                </select>
+                            </div>
+                            <div class="onb-field">
+                                <label>PRIMARY LOCATION</label>
+                                <input type="text" placeholder="City, Country" value="Bangalore, India">
+                            </div>
+                        </div>
+                        <div class="onb-actions">
+                            <button class="btn-ghost" onclick="navigateTo('auth')">SAVE DRAFT</button>
+                            <button class="btn-primary-green" onclick="goOnbStep(2)">INITIALIZE ANALYSIS →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="onboarding-step" id="onb-step-2">
+                        <div class="onb-card">
+                            <div class="onb-field">
+                                <label>ANNUAL CTC (₹)</label>
+                                <input type="text" placeholder="e.g. 18,00,000" value="18,00,000">
+                            </div>
+                            <div class="onb-field">
+                                <label>PROMOTIONS</label>
+                                <input type="number" placeholder="e.g. 2" value="2">
+                            </div>
+                            <div class="onb-field">
+                                <label>CORE DOMAIN EXPERTISE</label>
+                                <input type="text" placeholder="e.g. Full-Stack, Cloud, AI/ML" value="Full-Stack Development, Cloud Infrastructure">
+                            </div>
+                            <div class="onb-field">
+                                <label>KEY SKILLS</label>
+                                <input type="text" placeholder="e.g. React, Node.js, AWS" value="React, Node.js, Python, AWS, Docker">
+                            </div>
+                        </div>
+                        <div class="onb-actions">
+                            <button class="btn-ghost" onclick="goOnbStep(1)">← BACK</button>
+                            <button class="btn-primary-green" onclick="goOnbStep(3)">CONTINUE →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="onboarding-step" id="onb-step-3">
+                        <div class="onb-card">
+                            <div class="onb-field">
+                                <label>LINKEDIN URL</label>
+                                <input type="url" placeholder="https://linkedin.com/in/yourname">
+                            </div>
+                            <div class="onb-field">
+                                <label>GITHUB URL</label>
+                                <input type="url" placeholder="https://github.com/yourname">
+                            </div>
+                            <div class="onb-field">
+                                <label>RESUME (PDF)</label>
+                                <div class="upload-zone" id="uploadZone">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5cfd80" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <span>DROP FILE OR <strong>BROWSE</strong></span>
+                                    <input type="file" accept=".pdf" hidden>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="onb-actions">
+                            <button class="btn-ghost" onclick="goOnbStep(2)">← BACK</button>
+                            <button class="btn-primary-green" onclick="navigateTo('dashboard')">LAUNCH DASHBOARD →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DASHBOARD SCREEN -->
+            <section class="screen" id="screen-dashboard">
+                <!-- Score Hero -->
+                <div class="dash-score-card">
+                    <div class="kicker-label">YOUR PROFILE INTELLIGENCE</div>
+                    <div class="score-hero-row">
+                        <div class="score-big">
+                            <span class="score-num" id="animScore">842</span>
+                            <span class="score-denom">/1000</span>
+                        </div>
+                        <div class="score-ring-mini">
+                            <svg viewBox="0 0 48 48" width="48" height="48">
+                                <circle cx="24" cy="24" r="20" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+                                <circle cx="24" cy="24" r="20" fill="none" stroke="#5cfd80" stroke-width="4" stroke-dasharray="126" stroke-dashoffset="20" stroke-linecap="round" transform="rotate(-90 24 24)"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="score-tier">
+                        <div class="tier-dot"></div>
+                        <span>ELITE PROFESSIONAL</span>
+                    </div>
+                    <div class="score-bar-full">
+                        <div class="score-bar-fill" style="width:84%"></div>
+                    </div>
+                    <div class="score-bar-labels">
+                        <span>BASELINE</span>
+                        <span>GLOBAL</span>
+                        <span>ANALYST</span>
+                        <span>EXECUTIVE</span>
+                        <span>ELITE</span>
+                    </div>
+                </div>
+
+                <!-- Percentile Card -->
+                <div class="dash-card">
+                    <div class="kicker-label">GLOBAL BENCHMARKING</div>
+                    <h2 class="card-display">TOP 5%<br>IN BANGALORE</h2>
+                    <p class="card-body">Your professional trajectory exceeds 95% of peer professionals in your domain and geographic benchmarking cohort.</p>
+                    <div class="card-meta-row">
+                        <span class="meta-label">PEERS</span>
+                        <span class="meta-value">5,420</span>
+                    </div>
+                    <button class="btn-ghost small" onclick="navigateTo('recommendations')">VIEW PEER INSIGHTS</button>
+                </div>
+
+                <!-- Salary Intelligence -->
+                <div class="dash-card">
+                    <div class="kicker-label">SALARY INTELLIGENCE</div>
+                    <div class="salary-big">₹18,00,000</div>
+                    <div class="salary-sub">CURRENT CTC / ANNUM</div>
+
+                    <div class="salary-compare">
+                        <div class="salary-compare-item">
+                            <span class="compare-label">MARKET MEDIAN</span>
+                            <span class="compare-value">₹24,50,000</span>
+                        </div>
+                        <div class="salary-gap-badge">+₹6.5L GAP</div>
+                    </div>
+                </div>
+
+                <!-- Market Readiness -->
+                <div class="dash-card">
+                    <div class="kicker-label">MARKET READINESS</div>
+                    <div class="metric-big">65%</div>
+                    <div class="salary-sub">PROMOTION PROBABILITY</div>
+                    <div class="readiness-bar">
+                        <div class="readiness-fill" style="width:65%"></div>
+                    </div>
+                    <div class="readiness-labels">
+                        <span class="link-green">SKILLS ANALYSIS</span>
+                        <span class="link-green">RECOMMENDATIONS</span>
+                    </div>
+                </div>
+
+                <!-- Career Analytics -->
+                <div class="dash-card">
+                    <div class="kicker-label">CAREER ANALYTICS</div>
+                    <div class="metric-big">6 YRS</div>
+                    <div class="salary-sub">PROGRESSIVE ADVANCEMENT</div>
+                    <div class="analytics-row">
+                        <div class="analytics-chip" onclick="navigateTo('ai-coach')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5cfd80" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            AI
+                        </div>
+                        <div class="analytics-chip" onclick="navigateTo('interview')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5cfd80" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                            A+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Strengths -->
+                <div class="dash-card">
+                    <div class="strengths-header">
+                        <div class="strength-dot green"></div>
+                        <span class="kicker-label" style="margin:0">STRATEGIC STRENGTHS</span>
+                    </div>
+                    <div class="strength-item">
+                        <div class="strength-top">
+                            <span class="strength-name">TECHNICAL ACUMENT</span>
+                            <span class="strength-tag">HIGH</span>
+                        </div>
+                        <p class="strength-desc">Exceptional depth in full-stack development and cloud infrastructure. Consistent delivery on complex technical projects.</p>
+                        <div class="strength-bar"><div class="strength-bar-fill" style="width:88%"></div></div>
+                    </div>
+                    <div class="strength-item">
+                        <div class="strength-top">
+                            <span class="strength-name">ADAPTABILITY</span>
+                            <span class="strength-tag">HIGH</span>
+                        </div>
+                        <p class="strength-desc">Demonstrated ability to learn and apply new technologies across multiple project landscapes.</p>
+                        <div class="strength-bar"><div class="strength-bar-fill" style="width:82%"></div></div>
+                    </div>
+                </div>
+
+                <!-- Growth Opportunities -->
+                <div class="dash-card">
+                    <div class="strengths-header">
+                        <div class="strength-dot orange"></div>
+                        <span class="kicker-label" style="margin:0">GROWTH OPPORTUNITIES</span>
+                    </div>
+                    <div class="growth-item">
+                        <div class="growth-top">
+                            <span class="growth-name">Leadership Skills</span>
+                            <span class="growth-tag">CRITICAL</span>
+                        </div>
+                        <p class="strength-desc">Consider advanced leadership programs. Focus on cross-functional team management for senior positions.</p>
+                        <ul class="growth-list">
+                            <li>Strategic communication workshops</li>
+                            <li>Mentorship programs</li>
+                            <li>Cross-team project leadership</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RECOMMENDATIONS SCREEN -->
+            <section class="screen" id="screen-recommendations">
+                <div class="kicker-label">SOCIAL PROOF ENGINE</div>
+                <h1 class="section-display">Peer<br>Recommendations</h1>
+                <p class="section-body">Recommendations from senior professionals amplify your career score. Share your unique link to collect endorsements.</p>
+
+                <!-- Share Link -->
+                <div class="reco-share-card">
+                    <div class="kicker-label">YOUR RECOMMENDATION LINK</div>
+                    <div class="share-input-row">
+                        <input type="text" value="careerkundli.in/r/satyam-3x7k" readonly id="recoLinkInput">
+                        <button class="btn-copy-green" onclick="copyRecoLink()">
+                            <span id="copyLabel">COPY</span>
+                        </button>
+                    </div>
+                    <div class="share-actions">
+                        <button class="btn-ghost small" onclick="shareWhatsApp()">WHATSAPP</button>
+                        <button class="btn-ghost small" onclick="shareEmail()">EMAIL</button>
+                    </div>
+                </div>
+
+                <!-- Impact Scale -->
+                <div class="dash-card">
+                    <div class="kicker-label">SCORE IMPACT SCALE</div>
+                    <div class="impact-grid">
+                        <div class="impact-row">
+                            <span class="impact-level">DIRECTOR / VP</span>
+                            <span class="impact-pts">+50 PTS</span>
+                        </div>
+                        <div class="impact-row">
+                            <span class="impact-level">MANAGER / LEAD</span>
+                            <span class="impact-pts">+35 PTS</span>
+                        </div>
+                        <div class="impact-row">
+                            <span class="impact-level">SENIOR COLLEAGUE</span>
+                            <span class="impact-pts">+25 PTS</span>
+                        </div>
+                        <div class="impact-row">
+                            <span class="impact-level">PEER / JUNIOR</span>
+                            <span class="impact-pts">+15 PTS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Received -->
+                <div class="kicker-label" style="margin-top:2rem">RECEIVED ENDORSEMENTS — 7 TOTAL</div>
+
+                <div class="reco-item">
+                    <div class="reco-item-header">
+                        <div class="reco-avatar" style="background:#5cfd80; color:#005d22">RP</div>
+                        <div class="reco-meta">
+                            <span class="reco-name">Rajesh Patel</span>
+                            <span class="reco-title">Engineering Manager · Google India</span>
+                        </div>
+                        <span class="reco-pts">+35</span>
+                    </div>
+                    <p class="reco-text">"Satyam is an exceptional engineer with deep knowledge of distributed systems. He consistently delivers high-quality solutions and mentors junior developers effectively."</p>
+                    <span class="reco-time">2 DAYS AGO</span>
+                </div>
+
+                <div class="reco-item">
+                    <div class="reco-item-header">
+                        <div class="reco-avatar" style="background:#84ecff; color:#003840">AM</div>
+                        <div class="reco-meta">
+                            <span class="reco-name">Anita Menon</span>
+                            <span class="reco-title">Tech Lead · Flipkart</span>
+                        </div>
+                        <span class="reco-pts">+25</span>
+                    </div>
+                    <p class="reco-text">"Worked with Satyam on a cross-team project. His technical skills and problem-solving ability are top-notch."</p>
+                    <span class="reco-time">5 DAYS AGO</span>
+                </div>
+
+                <div class="reco-item">
+                    <div class="reco-item-header">
+                        <div class="reco-avatar" style="background:#d7e4ec; color:#354147">VK</div>
+                        <div class="reco-meta">
+                            <span class="reco-name">Vikram Kumar</span>
+                            <span class="reco-title">Software Engineer · Razorpay</span>
+                        </div>
+                        <span class="reco-pts">+15</span>
+                    </div>
+                    <p class="reco-text">"Great teammate who always helps debug complex issues. Strong coding skills and fun to work with."</p>
+                    <span class="reco-time">1 WEEK AGO</span>
+                </div>
+            </section>
+
+            <!-- AI COACH SCREEN -->
+            <section class="screen" id="screen-ai-coach">
+                <div class="coach-header">
+                    <div class="kicker-label">AI INTELLIGENCE PARTNER</div>
+                </div>
+
+                <div class="chat-area" id="chatArea">
+                    <!-- System message -->
+                    <div class="chat-msg system">
+                        <div class="msg-kicker">SYSTEM DIGEST • REAL-TIME</div>
+                        <div class="msg-bubble system-bubble">
+                            <p>Welcome back, Executive Partner. Your career trajectory is currently being analyzed against 16,392 global data points. How shall we refine your professional edge today?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggestions -->
+                <div class="coach-suggestions" id="coachSuggestions">
+                    <button class="suggestion-pill" onclick="sendCoachMsg('Analyze my potential move to a Series B Fintech as Head of Product. Compare risk factors vs. my current Tier 1 Corporate role.')">💡 CAREER MOVE ANALYSIS</button>
+                    <button class="suggestion-pill" onclick="sendCoachMsg('What skills should I prioritize to reach ₹30L+ compensation in the next 12 months?')">📈 SALARY OPTIMIZATION</button>
+                    <button class="suggestion-pill" onclick="sendCoachMsg('Analyze my recommendation strength and suggest who I should target for maximum score impact.')">🎯 RECOMMENDATION STRATEGY</button>
+                    <button class="suggestion-pill" onclick="sendCoachMsg('What emerging roles in AI/ML engineering match my current skill trajectory?')">🤖 EMERGING ROLES</button>
+                </div>
+
+                <div class="chat-input-bar">
+                    <input type="text" placeholder="DEPLOY COMMAND..." id="coachInput" onkeypress="if(event.key==='Enter')sendCoachMessage()">
+                    <button class="btn-send-green" onclick="sendCoachMessage()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- AI INTERVIEW SCREEN -->
+            <section class="screen" id="screen-interview">
+                <!-- Interview Setup -->
+                <div id="interviewSetup">
+                    <div class="kicker-label">PHASE 02: ANALYTICAL ASSESSMENT</div>
+                    <h1 class="section-display">Voice Mock<br>Interview</h1>
+                    <p class="section-body">Role: Senior Engineer — Tier 1 Markets</p>
+
+                    <div class="interview-type-grid">
+                        <div class="int-type selected" onclick="selectIntType(this,'technical')">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <span>TECHNICAL</span>
+                        </div>
+                        <div class="int-type" onclick="selectIntType(this,'behavioral')">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <span>BEHAVIORAL</span>
+                        </div>
+                        <div class="int-type" onclick="selectIntType(this,'system-design')">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            <span>SYSTEM DESIGN</span>
+                        </div>
+                        <div class="int-type" onclick="selectIntType(this,'hr')">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            <span>HR ROUND</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary-green" style="width:100%; margin-top:1.5rem" onclick="startMockInterview()">
+                        BEGIN ASSESSMENT →
+                    </button>
+
+                    <!-- Past Sessions -->
+                    <div class="kicker-label" style="margin-top:2.5rem">PREVIOUS SESSIONS</div>
+                    <div class="past-session">
+                        <span class="ps-type">TECHNICAL</span>
+                        <span class="ps-date">28 MAR 2026</span>
+                        <span class="ps-score good">7.5/10</span>
+                    </div>
+                    <div class="past-session">
+                        <span class="ps-type">SYSTEM DESIGN</span>
+                        <span class="ps-date">25 MAR 2026</span>
+                        <span class="ps-score avg">6.2/10</span>
+                    </div>
+                    <div class="past-session">
+                        <span class="ps-type">BEHAVIORAL</span>
+                        <span class="ps-date">20 MAR 2026</span>
+                        <span class="ps-score good">8.8/10</span>
+                    </div>
+                </div>
+
+                <!-- Interview Active -->
+                <div id="interviewActive" style="display:none">
+                    <!-- Waveform Visual -->
+                    <div class="waveform-container">
+                        <div class="waveform" id="waveform">
+                            <div class="wave-bar" style="height:20px"></div>
+                            <div class="wave-bar" style="height:35px"></div>
+                            <div class="wave-bar" style="height:50px"></div>
+                            <div class="wave-bar" style="height:30px"></div>
+                            <div class="wave-bar" style="height:60px"></div>
+                            <div class="wave-bar" style="height:45px"></div>
+                            <div class="wave-bar" style="height:70px"></div>
+                            <div class="wave-bar" style="height:55px"></div>
+                            <div class="wave-bar" style="height:80px"></div>
+                            <div class="wave-bar" style="height:40px"></div>
+                            <div class="wave-bar" style="height:65px"></div>
+                            <div class="wave-bar" style="height:50px"></div>
+                            <div class="wave-bar" style="height:75px"></div>
+                            <div class="wave-bar" style="height:35px"></div>
+                            <div class="wave-bar" style="height:55px"></div>
+                            <div class="wave-bar" style="height:45px"></div>
+                            <div class="wave-bar" style="height:60px"></div>
+                            <div class="wave-bar" style="height:30px"></div>
+                            <div class="wave-bar" style="height:50px"></div>
+                            <div class="wave-bar" style="height:40px"></div>
+                        </div>
+                        <span class="wave-label">AI COACH IS LISTENING...</span>
+                    </div>
+
+                    <div class="int-meta-field">
+                        <span class="int-meta-label">COMPETENCY FOCUS</span>
+                        <span class="int-meta-value" id="compFocus">Market Strategy & Scaling</span>
+                    </div>
+
+                    <div class="int-meta-field">
+                        <span class="int-meta-label">CONFIDENCE SCORE</span>
+                        <div class="confidence-row">
+                            <span class="confidence-val" id="confScore">88%</span>
+                            <div class="confidence-bar"><div class="confidence-fill" id="confFill" style="width:88%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="int-meta-field">
+                        <span class="int-meta-label">CURRENT QUESTION</span>
+                        <p class="int-question" id="intQuestion">"How would you pivot a legacy SaaS product for a mobile-first APAC market?"</p>
+                    </div>
+
+                    <!-- Answer area -->
+                    <textarea class="int-answer" id="intAnswer" placeholder="Type or speak your response..." rows="4"></textarea>
+
+                    <div class="int-controls">
+                        <button class="btn-ghost" onclick="endInterview()">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                            MUTE
+                        </button>
+                        <button class="btn-primary-green" onclick="submitIntAnswer()">REQUEST HINT</button>
+                    </div>
+                    <button class="btn-end-interview" onclick="endInterview()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        END INTERVIEW
+                    </button>
+
+                    <!-- Feedback Panel -->
+                    <div class="int-feedback" id="intFeedback" style="display:none">
+                        <div class="kicker-label">AI ASSESSMENT REPORT</div>
+                        <div class="feedback-scores">
+                            <div class="fb-score-row">
+                                <span>CLARITY</span>
+                                <div class="fb-bar"><div class="fb-fill" id="fbClarity" style="width:85%"></div></div>
+                                <span id="fbClarityVal">8.5/10</span>
+                            </div>
+                            <div class="fb-score-row">
+                                <span>DEPTH</span>
+                                <div class="fb-bar"><div class="fb-fill" id="fbDepth" style="width:72%"></div></div>
+                                <span id="fbDepthVal">7.2/10</span>
+                            </div>
+                            <div class="fb-score-row">
+                                <span>RELEVANCE</span>
+                                <div class="fb-bar"><div class="fb-fill" id="fbRelevance" style="width:90%"></div></div>
+                                <span id="fbRelevanceVal">9.0/10</span>
+                            </div>
+                        </div>
+                        <div class="fb-text" id="fbText">
+                            <p><strong>STRONG:</strong> Clearly identified key market differences and regulatory considerations.</p>
+                            <p><strong>IMPROVE:</strong> Include specific metrics on APAC mobile penetration rates and reference competitor case studies.</p>
+                            <p><strong>TIP:</strong> Structure responses using the STAR framework for maximum impact in real interviews.</p>
+                        </div>
+                        <button class="btn-primary-green" style="width:100%" onclick="nextIntQuestion()">NEXT QUESTION →</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav" id="bottomNav">
+            <a class="nav-tab" data-screen="dashboard" onclick="navigateTo('dashboard')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                <span>DASHBOARD</span>
+            </a>
+            <a class="nav-tab" data-screen="ai-coach" onclick="navigateTo('ai-coach')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+                <span>AI COACH</span>
+            </a>
+            <a class="nav-tab" data-screen="interview" onclick="navigateTo('interview')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                <span>INTERVIEW</span>
+            </a>
+            <a class="nav-tab" data-screen="recommendations" onclick="navigateTo('recommendations')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>REPORTS</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
